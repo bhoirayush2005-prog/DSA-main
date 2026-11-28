@@ -17,7 +17,8 @@ class Singlylinkedlist:
             self.head = temp
     def InsertAtTheBeg(self,value):
         temp = Node(value)
-        
+        temp.next = self.head
+        self.head = temp
 
     def printll(self):
         t1 = self.head
@@ -32,5 +33,6 @@ obj.InsertAttheend(11)
 obj.InsertAttheend(12)
 obj.InsertAttheend(13)
 obj.InsertAttheend(14)
+obj.InsertAtTheBeg(5)
 
 obj.printll()
