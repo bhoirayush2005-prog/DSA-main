@@ -9,3 +9,11 @@
 # root.right = (15)
 # root.left.right = ()
 
+class Node:
+    def __init__ (self,value):
+        self.right=None
+        self.left = None
+        self.data = value
+
+    def insert(root,value):
+        
