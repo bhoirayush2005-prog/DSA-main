@@ -9,9 +9,9 @@ class Node:
         if(root.value == value):
             return root
         if(root.value > value):
-            Node.insert(root.left,value)
+            root.left = Node.insert(root.left,value)
         else:
-            Node.insert(root.right,value) 
+            root.right = Node.insert(root.right,value) 
         return root
 def Preorder(root):
     if (root != None):
