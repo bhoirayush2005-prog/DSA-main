@@ -130,3 +130,59 @@ class Singlylinkedlist:
             print("No Low Stock Products")
 
 
+# Main Program
+obj = Singlylinkedlist()
+
+while True:
+
+    print("\n----- SUPERMARKET MANAGEMENT -----")
+    print("1. Add Product")
+    print("2. Search Product")
+    print("3. Update Quantity")
+    print("4. Delete Product")
+    print("5. Display All Products")
+    print("6. Highest Price Product")
+    print("7. Display Low Stock Products")
+    print("8. Exit")
+
+    ch = int(input("Enter Your Choice: "))
+
+    if ch == 1:
+        pid = int(input("Enter Product ID: "))
+        name = input("Enter Product Name: ")
+        qty = int(input("Enter Quantity: "))
+        price = float(input("Enter Price: "))
+
+        value = [pid, name, qty, price]
+
+        obj.InsertAttheend(value)
+
+    elif ch == 2:
+        pid = int(input("Enter Product ID: "))
+        obj.SearchProduct(pid)
+
+    elif ch == 3:
+        pid = int(input("Enter Product ID: "))
+        qty = int(input("Enter New Quantity: "))
+        obj.UpdateQuantity(pid, qty)
+
+    elif ch == 4:
+        pid = int(input("Enter Product ID: "))
+        obj.DeleteProduct(pid)
+
+    elif ch == 5:
+        obj.printll()
+
+    elif ch == 6:
+        obj.HighestPrice()
+
+    elif ch == 7:
+        limit = int(input("Enter Quantity Limit: "))
+        obj.LowStock(limit)
+
+    elif ch == 8:
+        print("Thank You!")
+        break
+
+    else:
+        print("Invalid Choice")
