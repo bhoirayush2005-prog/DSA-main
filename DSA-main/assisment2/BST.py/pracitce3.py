@@ -93,4 +93,44 @@ class BST:
             if node.right is None:
                 return node.left
 
-            
+            # Case 3: Node with 2 children
+            # Replace with inorder successor (smallest value in right subtree)
+            successor = self.find_min_node(node.right)
+            node.data = successor.data
+            node.right = self._delete_rec(node.right, successor.data)
+
+        return node
+
+    # 5. TRAVERSALS (DFS + BFS/Level-order)
+    def inorder(self, temp):
+        if temp is not None:
+            self.inorder(temp.left)
+            print(temp.data, end=" ")
+            self.inorder(temp.right)
+
+    def preorder(self, temp):
+        if temp is not None:
+            print(temp.data, end=" ")
+            self.preorder(temp.left)
+            self.preorder(temp.right)
+
+    def postorder(self, temp):
+        if temp is not None:
+            self.postorder(temp.left)
+            self.postorder(temp.right)
+            print(temp.data, end=" ")
+
+    def level_order(self):
+        if self.root is None:
+            print("Tree is empty.")
+            return
+        queue = deque([self.root])
+        while queue:
+            curr = queue.popleft()
+            print(curr.data, end=" ")
+            if curr.left:
+                queue.append(curr.left)
+            if curr.right:
+                queue.append(curr.right)
+
+   
