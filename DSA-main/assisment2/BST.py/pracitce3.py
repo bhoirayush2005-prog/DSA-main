@@ -175,4 +175,72 @@ class BST:
                 return temp
         return None
 
-    
+    # 9. K-TH SMALLEST ELEMENT (1-indexed)
+    def kth_smallest(self, k):
+        stack = []
+        curr = self.root
+        while curr is not None or stack:
+            while curr is not None:
+                stack.append(curr)
+                curr = curr.left
+            curr = stack.pop()
+            k -= 1
+            if k == 0:
+                return curr.data
+            curr = curr.right
+        return None
+
+
+
+if __name__ == "__main__":
+    tree = BST()
+
+    # Situation 1: Operations on an empty tree
+    print("Search 50 in empty tree:", tree.search(50))
+    print("Min in empty tree:", tree.find_min_node(tree.root))
+    tree.delete(50)
+
+    for val in [50, 30, 70, 20, 40, 60, 80]:
+        tree.insert(Node(val))
+
+    # Situation 2: Duplicate insert
+    tree.insert(Node(40))
+
+    print("\nInorder (sorted):", end=" ")
+    tree.inorder(tree.root)
+    print("\nLevel-order:", end=" ")
+    tree.level_order()
+
+    # Situation 3: Searching (found vs missing)
+    print("\n\nSearch 60:", "Found" if tree.search(60) else "Not found")
+    print("Search 99:", "Found" if tree.search(99) else "Not found")
+
+    # Situation 4: Min, Max, Height, Counts, Valid BST, LCA, Kth smallest
+    print("Min:", tree.find_min_node(tree.root).data)
+    print("Max:", tree.find_max_node(tree.root).data)
+    print("Height:", tree.height(tree.root))
+    print("Total nodes:", tree.count_nodes(tree.root))
+    print("Leaf nodes:", tree.count_leaves(tree.root))
+    print("Is valid BST:", tree.is_valid_bst(tree.root))
+    print("LCA of 20 and 40:", tree.lca(20, 40).data)
+    print("3rd smallest:", tree.kth_smallest(3))
+
+    # Situation 5: Deleting a leaf node (20)
+    tree.delete(20)
+    print("\nAfter deleting leaf 20 (Inorder):", end=" ")
+    tree.inorder(tree.root)
+
+    # Situation 6: Deleting a node with 1 child (30 now only has right child 40)
+    tree.delete(30)
+    print("\nAfter deleting 1-child node 30 (Inorder):", end=" ")
+    tree.inorder(tree.root)
+
+    # Situation 7: Deleting a node with 2 children / root node (50)
+    tree.delete(50)
+    print("\nAfter deleting 2-child root 50 (Inorder):", end=" ")
+    tree.inorder(tree.root)
+    print("\nNew root:", tree.root.data)
+
+    # Situation 8: Deleting a value that doesn't exist
+    print()
+    tree.delete(999)
