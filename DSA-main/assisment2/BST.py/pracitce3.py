@@ -66,4 +66,14 @@ class BST:
             node = node.right
         return node
 
-   
+    # 4. DELETION (handles empty tree, missing key, root deletion, and 3 node cases)
+    def delete(self, key):
+        self.root = self._delete_rec(self.root, key)
+
+    def _delete_rec(self, node, key):
+        # Situation A: Empty tree or key not found
+        if node is None:
+            print(f"Value {key} not found in BST.")
+            return None
+
+        
