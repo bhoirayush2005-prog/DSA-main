@@ -76,4 +76,21 @@ class BST:
             print(f"Value {key} not found in BST.")
             return None
 
-        
+        if key < node.data:
+            node.left = self._delete_rec(node.left, key)
+        elif key > node.data:
+            node.right = self._delete_rec(node.right, key)
+        else:
+            # Key found — handle the 3 deletion cases:
+
+            # Case 1: Leaf node (0 children)
+            if node.left is None and node.right is None:
+                return None
+
+            # Case 2: Node with 1 child (only right or only left)
+            if node.left is None:
+                return node.right
+            if node.right is None:
+                return node.left
+
+            
