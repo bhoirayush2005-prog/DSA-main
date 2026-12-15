@@ -39,4 +39,16 @@ class BST:
                     return
                 temp = temp.right
 
-    
+    # 2. SEARCHING (returns Node if found, None if not found / empty tree)
+    def search(self, key):
+        temp = self.root
+        while temp is not None:
+            if key == temp.data:
+                return temp
+            elif key < temp.data:
+                temp = temp.left
+            else:
+                temp = temp.right
+        return None
+
+   
