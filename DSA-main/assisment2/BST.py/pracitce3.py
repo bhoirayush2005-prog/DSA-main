@@ -152,3 +152,27 @@ class BST:
             return 1
         return self.count_leaves(node.left) + self.count_leaves(node.right)
 
+    # 7. VALIDATE BST (ensures entire subtrees respect min/max bounds)
+    def is_valid_bst(self, node, min_val=float("-inf"), max_val=float("inf")):
+        if node is None:
+            return True
+        if not (min_val < node.data < max_val):
+            return False
+        return (
+            self.is_valid_bst(node.left, min_val, node.data)
+            and self.is_valid_bst(node.right, node.data, max_val)
+        )
+
+    # 8. LOWEST COMMON ANCESTOR (LCA)
+    def lca(self, n1, n2):
+        temp = self.root
+        while temp is not None:
+            if n1 < temp.data and n2 < temp.data:
+                temp = temp.left
+            elif n1 > temp.data and n2 > temp.data:
+                temp = temp.right
+            else:
+                return temp
+        return None
+
+    
