@@ -51,4 +51,19 @@ class BST:
                 temp = temp.right
         return None
 
+    # 3. FIND MIN & MAX (handles empty tree and non-empty tree)
+    def find_min_node(self, node):
+        if node is None:
+            return None
+        while node.left is not None:
+            node = node.left
+        return node
+
+    def find_max_node(self, node):
+        if node is None:
+            return None
+        while node.right is not None:
+            node = node.right
+        return node
+
    
