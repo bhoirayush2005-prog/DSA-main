@@ -133,4 +133,22 @@ class BST:
             if curr.right:
                 queue.append(curr.right)
 
-   
+    # 6. HEIGHT & NODE COUNTS
+    def height(self, node):
+        # Returns height in terms of edges (-1 for empty, 0 for single node)
+        if node is None:
+            return -1
+        return 1 + max(self.height(node.left), self.height(node.right))
+
+    def count_nodes(self, node):
+        if node is None:
+            return 0
+        return 1 + self.count_nodes(node.left) + self.count_nodes(node.right)
+
+    def count_leaves(self, node):
+        if node is None:
+            return 0
+        if node.left is None and node.right is None:
+            return 1
+        return self.count_leaves(node.left) + self.count_leaves(node.right)
+
